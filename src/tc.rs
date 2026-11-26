@@ -141,6 +141,7 @@ impl<'p> ExportFile<'p> {
     /// Check all declarations in this export file using a single thread.
     pub(crate) fn check_all_declars_serial(&self) {
         for declar in self.declars.values() {
+            self.with_pp(|pp| println!("{} \n", pp.pp_declar(declar.info().name).unwrap()));
             self.check_declar(declar);
         }
     }
